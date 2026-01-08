@@ -32,6 +32,7 @@ public class MainActivity extends AppCompatActivity {
     private EditText messageInput;
     private Button scheduleButton;
     private List<ApplicationInfo> installedApps;
+    private int alarmRequestCode = 1000;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -148,7 +149,7 @@ public class MainActivity extends AppCompatActivity {
         intent.putExtra("message", message);
 
         PendingIntent pendingIntent = PendingIntent.getBroadcast(this,
-                (int) System.currentTimeMillis(), intent,
+                alarmRequestCode++, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
         AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
